@@ -211,7 +211,7 @@
           <!-- Left Column: Positioning Toggle + Hero Content -->
           <div class="lg:col-span-7 space-y-5 order-2 lg:order-1">
             <!-- Visible Mode Switch -->
-            <div class="inline-flex flex-wrap items-center gap-2 p-1.5 rounded-xl bg-slate-950/80 border border-cyan-500/30">
+            <div class="inline-flex flex-wrap sm:flex-nowrap items-center gap-1.5 p-1.5 rounded-xl bg-slate-950/80 border border-cyan-500/30 w-full sm:w-auto">
               <button id="mode-ops-btn" type="button" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-2 bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 shadow-lg shadow-cyan-500/25">
                 <i data-lucide="cpu" class="w-4 h-4"></i>
                 IT, Data &amp; Operations
@@ -773,10 +773,10 @@
         }
       }
       roleIndex = 0;
-      charIndex = 0;
-      isDeleting = false;
-      el.textContent = "";
-      tick();
+      charIndex = roles[0].length;
+      isDeleting = true;
+      el.textContent = roles[0];
+      typingTimer = setTimeout(tick, 2200);
     }
 
     function renderKPIs() {
