@@ -17,7 +17,11 @@
   <meta name="twitter:title" content="Jisan Rahman — Futuristic Portfolio" />
   <meta name="twitter:description" content="IT, Data &amp; Operations Specialist and Founder of EduConnect." />
 
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <style>
     :root {
@@ -169,8 +173,11 @@
       transition: width 1.1s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
+    h1, h2, h3, .font-display {
+      font-family: 'Space Grotesk', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
     .mono-label {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       letter-spacing: 0.08em;
     }
   </style>
@@ -182,7 +189,7 @@
 
   <!-- Sticky Glassmorphic HUD Navbar -->
   <header class="sticky top-0 z-40 border-b border-cyan-500/20 bg-slate-950/80 backdrop-blur-xl">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
       <a href="#overview" class="flex items-center gap-2.5 group shrink-0">
         <span class="w-8 h-8 rounded-lg bg-cyan-500/15 border border-cyan-400/40 flex items-center justify-center text-cyan-300 font-bold text-sm group-hover:border-cyan-300 transition">JR</span>
         <span class="font-bold tracking-tight text-slate-100 text-sm sm:text-base">JISAN RAHMAN</span>
@@ -219,11 +226,11 @@
     </div>
   </header>
 
-  <main class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-20 space-y-20">
+  <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pt-8 pb-20 space-y-20">
 
     <!-- HERO SECTION -->
     <section id="overview" class="pt-4 sm:pt-8">
-      <div class="glass-card hud-corners rounded-2xl p-6 sm:p-10">
+      <div class="glass-card hud-corners rounded-2xl p-4 sm:p-8 lg:p-10">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
 
           <!-- Left Column: Positioning Toggle + Hero Content -->
@@ -257,30 +264,32 @@
               B.Sc. in Information Technology graduate (City University Malaysia) with 4+ years of hands-on experience in MIS reporting, data analytics (Power BI, SQL, Python, Excel), inventory &amp; quality audits, and cross-functional team leadership across Malaysia and Bangladesh.
             </p>
 
-            <!-- Action Buttons -->
-            <div class="flex flex-wrap items-center gap-3 pt-1">
-              <button id="open-resume-btn" type="button" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 text-slate-950 font-bold text-sm hover:brightness-110 transition shadow-lg shadow-cyan-500/25 flex items-center gap-2">
+            <!-- Action Buttons (Mobile 1+3 Grid, Desktop Inline) -->
+            <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3 pt-1">
+              <button id="open-resume-btn" type="button" class="w-full sm:w-auto justify-center px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 text-slate-950 font-bold text-sm hover:brightness-110 transition shadow-lg shadow-cyan-500/25 flex items-center gap-2">
                 <i data-lucide="download" class="w-4 h-4"></i>
                 Download Resume
               </button>
-              <a href="mailto:jisanrahman.contact@gmail.com" class="px-4 py-2.5 rounded-xl bg-slate-900/90 border border-cyan-400/35 text-cyan-200 text-sm font-medium hover:border-cyan-300 hover:bg-cyan-500/10 transition flex items-center gap-2">
-                <i data-lucide="mail" class="w-4 h-4"></i>
-                Email
-              </a>
-              <a href="https://wa.me/8801972461234" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-slate-900/90 border border-emerald-400/35 text-emerald-300 text-sm font-medium hover:border-emerald-300 hover:bg-emerald-500/10 transition flex items-center gap-2">
-                <i data-lucide="message-circle" class="w-4 h-4"></i>
-                WhatsApp
-              </a>
-              <a href="https://linkedin.com/in/jisan-rahman-006135257" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-slate-900/90 border border-blue-400/35 text-blue-300 text-sm font-medium hover:border-blue-300 hover:bg-blue-500/10 transition flex items-center gap-2">
-                <i data-lucide="linkedin" class="w-4 h-4"></i>
-                LinkedIn
-              </a>
+              <div class="grid grid-cols-3 sm:flex items-center gap-2 sm:gap-3">
+                <a href="mailto:jisanrahman.contact@gmail.com" class="justify-center px-3 sm:px-4 py-2.5 rounded-xl bg-slate-900/90 border border-cyan-400/35 text-cyan-200 text-xs sm:text-sm font-medium hover:border-cyan-300 hover:bg-cyan-500/10 transition flex items-center gap-1.5 sm:gap-2">
+                  <i data-lucide="mail" class="w-4 h-4 shrink-0"></i>
+                  <span>Email</span>
+                </a>
+                <a href="https://wa.me/8801972461234" target="_blank" rel="noopener noreferrer" class="justify-center px-3 sm:px-4 py-2.5 rounded-xl bg-slate-900/90 border border-emerald-400/35 text-emerald-300 text-xs sm:text-sm font-medium hover:border-emerald-300 hover:bg-emerald-500/10 transition flex items-center gap-1.5 sm:gap-2">
+                  <i data-lucide="message-circle" class="w-4 h-4 shrink-0"></i>
+                  <span>WhatsApp</span>
+                </a>
+                <a href="https://linkedin.com/in/jisan-rahman-006135257" target="_blank" rel="noopener noreferrer" class="justify-center px-3 sm:px-4 py-2.5 rounded-xl bg-slate-900/90 border border-blue-400/35 text-blue-300 text-xs sm:text-sm font-medium hover:border-blue-300 hover:bg-blue-500/10 transition flex items-center gap-1.5 sm:gap-2">
+                  <i data-lucide="linkedin" class="w-4 h-4 shrink-0"></i>
+                  <span>LinkedIn</span>
+                </a>
+              </div>
             </div>
           </div>
 
           <!-- Right Column: Space-Tech Full-Portrait Holographic HUD Frame -->
           <div class="lg:col-span-5 flex flex-col items-center justify-center order-1 lg:order-2 py-2">
-            <div id="portrait-stage" class="portrait-stage relative w-60 sm:w-68 lg:w-72 flex items-center justify-center">
+            <div id="portrait-stage" class="portrait-stage relative w-44 sm:w-64 lg:w-72 flex items-center justify-center">
               <div id="portrait-tilt" class="portrait-tilt relative w-full flex flex-col items-center">
                 <!-- Orbital Nebula Aura & Rotating Rings Behind Frame -->
                 <div class="absolute -inset-6 rounded-3xl bg-gradient-to-tr from-cyan-500/25 via-indigo-500/20 to-purple-500/25 blur-2xl hud-glow-pulse pointer-events-none"></div>
@@ -325,22 +334,30 @@
       </div>
     </section>
 
-    <!-- EXPERIENCE TIMELINE -->
-    <section id="experience" class="reveal-section space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <p class="mono-label text-xs uppercase text-cyan-400">02 // CAREER LOG</p>
-          <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Experience Timeline</h2>
+    <!-- EXPERIENCE TIMELINE (Split Desktop Layout) -->
+    <section id="experience" class="reveal-section">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
+        <div class="lg:col-span-4 lg:sticky lg:top-24 space-y-4">
+          <div>
+            <p class="mono-label text-xs uppercase text-cyan-400">02 // CAREER LOG</p>
+            <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Experience Timeline</h2>
+            <p class="text-xs sm:text-sm text-slate-400 mt-2 leading-relaxed">
+              Spanning 2018 – 2026 across Malaysia, USA (Remote), and Bangladesh in operations, MIS reporting, and venture leadership.
+            </p>
+          </div>
+          <div class="glass-card rounded-2xl p-4 space-y-3">
+            <div class="text-[11px] mono-label uppercase text-cyan-300">Filter Mission Track</div>
+            <div class="flex flex-wrap lg:flex-col gap-2">
+              <button type="button" data-exp-filter="all" class="exp-filter-btn text-left px-3.5 py-2 rounded-lg text-xs font-semibold bg-cyan-500/20 border border-cyan-400/50 text-cyan-200 transition">All Roles (5)</button>
+              <button type="button" data-exp-filter="ops" class="exp-filter-btn text-left px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-900/80 border border-slate-700 text-slate-300 hover:border-cyan-400/40 transition">IT &amp; Operations</button>
+              <button type="button" data-exp-filter="founder" class="exp-filter-btn text-left px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-900/80 border border-slate-700 text-slate-300 hover:border-cyan-400/40 transition">Leadership &amp; Growth</button>
+            </div>
+          </div>
         </div>
-        <div class="inline-flex flex-wrap gap-2">
-          <button type="button" data-exp-filter="all" class="exp-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-cyan-500/20 border border-cyan-400/50 text-cyan-200 transition">All Roles (5)</button>
-          <button type="button" data-exp-filter="ops" class="exp-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-900/80 border border-slate-700 text-slate-300 hover:border-cyan-400/40 transition">IT &amp; Operations</button>
-          <button type="button" data-exp-filter="founder" class="exp-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-900/80 border border-slate-700 text-slate-300 hover:border-cyan-400/40 transition">Leadership &amp; Growth</button>
-        </div>
-      </div>
 
-      <div id="timeline-list" class="relative pl-6 sm:pl-8 space-y-5 before:content-[''] before:absolute before:left-2 sm:before:left-3 before:top-2 before:bottom-2 before:w-px before:bg-gradient-to-b before:from-cyan-400 before:via-blue-500/50 before:to-transparent">
-        <!-- Populated dynamically by JS -->
+        <div id="timeline-list" class="lg:col-span-8 relative pl-6 sm:pl-8 space-y-5 before:content-[''] before:absolute before:left-2 sm:before:left-3 before:top-2 before:bottom-2 before:w-px before:bg-gradient-to-b before:from-cyan-400 before:via-blue-500/50 before:to-transparent">
+          <!-- Populated dynamically by JS -->
+        </div>
       </div>
     </section>
 
@@ -431,7 +448,7 @@
           </button>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           <a href="mailto:jisanrahman.contact@gmail.com" class="p-4 rounded-xl bg-slate-950/70 border border-cyan-500/25 hover:border-cyan-400 transition group">
             <div class="flex items-center justify-between text-cyan-300 mb-2">
               <i data-lucide="mail" class="w-5 h-5"></i>
@@ -467,6 +484,24 @@
             <div class="text-xs text-slate-400">GitHub</div>
             <div class="text-sm font-semibold text-white truncate mt-0.5">github.com/jisan-rahman5</div>
           </a>
+
+          <a href="https://www.facebook.com/share/1APrPzP9k1/" target="_blank" rel="noopener noreferrer" class="p-4 rounded-xl bg-slate-950/70 border border-blue-500/25 hover:border-blue-400 transition group">
+            <div class="flex items-center justify-between text-blue-400 mb-2">
+              <i data-lucide="facebook" class="w-5 h-5"></i>
+              <i data-lucide="arrow-up-right" class="w-4 h-4 opacity-60 group-hover:opacity-100"></i>
+            </div>
+            <div class="text-xs text-slate-400">Facebook</div>
+            <div class="text-sm font-semibold text-white truncate mt-0.5">Connect on Facebook</div>
+          </a>
+
+          <a href="https://www.instagram.com/rahman___jisan?lqvp=Nnc1bnczZWJoaG96" target="_blank" rel="noopener noreferrer" class="p-4 rounded-xl bg-slate-950/70 border border-pink-500/25 hover:border-pink-400 transition group">
+            <div class="flex items-center justify-between text-pink-400 mb-2">
+              <i data-lucide="instagram" class="w-5 h-5"></i>
+              <i data-lucide="arrow-up-right" class="w-4 h-4 opacity-60 group-hover:opacity-100"></i>
+            </div>
+            <div class="text-xs text-slate-400">Instagram</div>
+            <div class="text-sm font-semibold text-white truncate mt-0.5">@rahman___jisan</div>
+          </a>
         </div>
       </div>
     </section>
@@ -474,7 +509,7 @@
   </main>
 
   <footer class="relative z-10 border-t border-cyan-500/15 bg-slate-950/70 py-6 text-center text-xs text-slate-400">
-    <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
       <span>© 2026 Jisan Rahman · Chattogram, Bangladesh</span>
       <span class="mono-label text-cyan-400/80">READY FOR DEPLOYMENT // jisan-rahman5.github.io</span>
     </div>
@@ -827,55 +862,118 @@
       if (window.lucide) window.lucide.createIcons();
     }
 
-    function buildMockupHTML(type) {
+    let misChartInstance = null;
+    const MIS_DATASETS = {
+      all: { label: "Overall KPI Index", data: [62, 74, 70, 88, 82, 96], sync: "99.8%", views: "12" },
+      sales: { label: "Retail Sales Trend", data: [58, 69, 76, 84, 89, 94], sync: "100%", views: "7" },
+      ops: { label: "MIS Audit Accuracy", data: [66, 78, 72, 91, 86, 98], sync: "99.5%", views: "5" }
+    };
+
+    function initMisChart(region = "all") {
+      const canvas = document.getElementById("mis-chart");
+      if (!canvas || typeof Chart === "undefined") return;
+      const ds = MIS_DATASETS[region] || MIS_DATASETS.all;
+      const syncEl = document.getElementById("mis-kpi-sync");
+      const viewsEl = document.getElementById("mis-kpi-views");
+      if (syncEl) syncEl.textContent = ds.sync;
+      if (viewsEl) viewsEl.textContent = ds.views;
+
+      if (misChartInstance) {
+        misChartInstance.data.datasets[0].label = ds.label;
+        misChartInstance.data.datasets[0].data = ds.data;
+        misChartInstance.update();
+        return;
+      }
+
+      misChartInstance = new Chart(canvas.getContext("2d"), {
+        type: "bar",
+        data: {
+          labels: ["M1", "M2", "M3", "M4", "M5", "M6"],
+          datasets: [{
+            label: ds.label,
+            data: ds.data,
+            backgroundColor: [
+              "rgba(34,211,238,0.45)",
+              "rgba(34,211,238,0.58)",
+              "rgba(99,102,241,0.55)",
+              "rgba(34,211,238,0.75)",
+              "rgba(99,102,241,0.75)",
+              "rgba(34,211,238,0.95)"
+            ],
+            borderRadius: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { grid: { display: false }, ticks: { color: "#94a3b8", font: { size: 10 } } },
+            y: { beginAtZero: true, max: 110, grid: { color: "rgba(148,163,184,0.1)" }, ticks: { color: "#94a3b8", font: { size: 10 } } }
+          }
+        }
+      });
+    }
+
+    function buildMockupHTML(type, isModal = false) {
       if (type === "dashboard") {
+        if (isModal) {
+          return `
+            <div class="rounded-xl bg-slate-950/90 border border-cyan-500/25 p-4 space-y-2">
+              <div class="text-[11px] mono-label text-cyan-300">INTERACTIVE PREVIEW // POWER BI + SQL</div>
+              <p class="text-xs text-slate-400">1,000+ retail records modeled with Power Query, DAX measures, and automated KPI refresh.</p>
+            </div>
+          `;
+        }
         return `
           <div class="rounded-xl bg-slate-950/90 border border-cyan-500/25 p-3.5 space-y-2.5">
-            <div class="flex items-center justify-between text-[11px] mono-label text-cyan-300/80">
-              <span>PREVIEW MOCKUP // POWER BI + SQL</span>
-              <span class="px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-300">1,000+ ROWS</span>
+            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] mono-label text-cyan-300/80">
+              <span>LIVE DEMO // POWER BI + SQL</span>
+              <div class="flex gap-1">
+                <button type="button" data-mis-region="all" class="mis-filter-btn px-2 py-0.5 rounded bg-cyan-500/25 text-cyan-200 border border-cyan-400/50">All</button>
+                <button type="button" data-mis-region="sales" class="mis-filter-btn px-2 py-0.5 rounded bg-slate-900 text-slate-400 border border-slate-700">Sales</button>
+                <button type="button" data-mis-region="ops" class="mis-filter-btn px-2 py-0.5 rounded bg-slate-900 text-slate-400 border border-slate-700">Ops</button>
+              </div>
             </div>
             <div class="grid grid-cols-3 gap-2">
               <div class="p-2 rounded bg-slate-900/90 border border-slate-800">
                 <div class="text-[10px] text-slate-400">KPI Sync</div>
-                <div class="text-sm font-bold text-cyan-300">99.8%</div>
+                <div id="mis-kpi-sync" class="text-sm font-bold text-cyan-300">99.8%</div>
               </div>
               <div class="p-2 rounded bg-slate-900/90 border border-slate-800">
                 <div class="text-[10px] text-slate-400">SQL Views</div>
-                <div class="text-sm font-bold text-blue-300">12</div>
+                <div id="mis-kpi-views" class="text-sm font-bold text-blue-300">12</div>
               </div>
               <div class="p-2 rounded bg-slate-900/90 border border-slate-800">
-                <div class="text-[10px] text-slate-400">Refresh</div>
-                <div class="text-sm font-bold text-emerald-300">Auto</div>
+                <div class="text-[10px] text-slate-400">Records</div>
+                <div class="text-sm font-bold text-emerald-300">1,000+</div>
               </div>
             </div>
-            <div class="flex items-end gap-1.5 h-16 pt-2 px-1">
-              <div class="flex-1 bg-cyan-500/30 rounded-t h-[45%]"></div>
-              <div class="flex-1 bg-cyan-500/50 rounded-t h-[65%]"></div>
-              <div class="flex-1 bg-blue-500/55 rounded-t h-[55%]"></div>
-              <div class="flex-1 bg-cyan-400/75 rounded-t h-[85%]"></div>
-              <div class="flex-1 bg-blue-400/80 rounded-t h-[72%]"></div>
-              <div class="flex-1 bg-cyan-300 rounded-t h-[100%]"></div>
+            <div class="relative h-32 pt-1">
+              <canvas id="mis-chart"></canvas>
             </div>
           </div>
         `;
       }
       return `
         <div class="rounded-xl bg-slate-950/90 border border-blue-500/25 p-3.5 space-y-2.5">
-          <div class="flex items-center justify-between text-[11px] mono-label text-blue-300/80">
-            <span>PREVIEW MOCKUP // COMPASS PYTHON APP</span>
-            <span class="px-2 py-0.5 rounded bg-blue-500/15 text-blue-300">PYTHON</span>
+          <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] mono-label text-blue-300/80">
+            <span>WORKFLOW PREVIEW // COMPASS PYTHON</span>
+            <div class="flex gap-1">
+              <button type="button" data-compass-tab="all" class="compass-tab-btn px-2 py-0.5 rounded bg-blue-500/25 text-blue-200 border border-blue-400/50">All</button>
+              <button type="button" data-compass-tab="active" class="compass-tab-btn px-2 py-0.5 rounded bg-slate-900 text-slate-400 border border-slate-700">Active</button>
+            </div>
           </div>
-          <div class="space-y-1.5 text-xs">
-            <div class="flex items-center justify-between p-2 rounded bg-slate-900/90 border border-slate-800">
+          <div id="compass-task-rows" class="space-y-1.5 text-xs">
+            <div data-task-state="active" class="flex items-center justify-between p-2 rounded bg-slate-900/90 border border-slate-800">
               <span class="text-slate-200">01 · Sprint Task Scheduler</span>
               <span class="text-emerald-400 mono-label text-[10px]">ACTIVE</span>
             </div>
-            <div class="flex items-center justify-between p-2 rounded bg-slate-900/90 border border-slate-800">
+            <div data-task-state="verified" class="flex items-center justify-between p-2 rounded bg-slate-900/90 border border-slate-800">
               <span class="text-slate-200">02 · Deadline Priority Engine</span>
               <span class="text-cyan-300 mono-label text-[10px]">VERIFIED</span>
             </div>
-            <div class="flex items-center justify-between p-2 rounded bg-slate-900/90 border border-slate-800">
+            <div data-task-state="active" class="flex items-center justify-between p-2 rounded bg-slate-900/90 border border-slate-800">
               <span class="text-slate-200">03 · Workflow State Tracker</span>
               <span class="text-blue-300 mono-label text-[10px]">SDLC</span>
             </div>
@@ -898,7 +996,7 @@
               </a>
             </div>
             <h3 class="text-xl font-bold text-white">${p.title}</h3>
-            ${p.screenshotUrl ? `<img src="${p.screenshotUrl}" alt="${p.title}" class="w-full h-44 object-cover rounded-xl border border-cyan-500/25" />` : buildMockupHTML(p.mockupType)}
+            ${p.screenshotUrl ? `<img src="${p.screenshotUrl}" alt="${p.title}" class="w-full h-44 object-cover rounded-xl border border-cyan-500/25" />` : buildMockupHTML(p.mockupType, false)}
             <div class="space-y-2 text-xs sm:text-sm text-slate-300">
               <p><span class="text-cyan-300 font-semibold">Problem:</span> ${p.problem}</p>
               <p><span class="text-blue-300 font-semibold">Tools:</span> ${p.toolsDetail}</p>
@@ -919,6 +1017,32 @@
       grid.querySelectorAll(".open-project-btn").forEach((btn) => {
         btn.addEventListener("click", () => openProjectModal(btn.getAttribute("data-project-id")));
       });
+      grid.querySelectorAll(".mis-filter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          grid.querySelectorAll(".mis-filter-btn").forEach((b) => {
+            b.className = "mis-filter-btn px-2 py-0.5 rounded bg-slate-900 text-slate-400 border border-slate-700";
+          });
+          btn.className = "mis-filter-btn px-2 py-0.5 rounded bg-cyan-500/25 text-cyan-200 border border-cyan-400/50";
+          initMisChart(btn.getAttribute("data-mis-region"));
+        });
+      });
+      grid.querySelectorAll(".compass-tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const tab = btn.getAttribute("data-compass-tab");
+          grid.querySelectorAll(".compass-tab-btn").forEach((b) => {
+            b.className = "compass-tab-btn px-2 py-0.5 rounded bg-slate-900 text-slate-400 border border-slate-700";
+          });
+          btn.className = "compass-tab-btn px-2 py-0.5 rounded bg-blue-500/25 text-blue-200 border border-blue-400/50";
+          grid.querySelectorAll("#compass-task-rows > div").forEach((row) => {
+            if (tab === "all" || row.getAttribute("data-task-state") === tab) {
+              row.classList.remove("hidden");
+            } else {
+              row.classList.add("hidden");
+            }
+          });
+        });
+      });
+      initMisChart("all");
     }
 
     function openProjectModal(projectId) {
@@ -927,7 +1051,7 @@
       document.getElementById("modal-tag").textContent = p.tag;
       document.getElementById("modal-title").textContent = p.title;
       document.getElementById("modal-body").innerHTML = `
-        ${p.screenshotUrl ? `<img src="${p.screenshotUrl}" alt="${p.title}" class="w-full rounded-xl border border-cyan-500/30" />` : buildMockupHTML(p.mockupType)}
+        ${p.screenshotUrl ? `<img src="${p.screenshotUrl}" alt="${p.title}" class="w-full rounded-xl border border-cyan-500/30" />` : buildMockupHTML(p.mockupType, true)}
         <div class="grid grid-cols-3 gap-3">
           ${p.kpis.map((k) => `
             <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-center">
@@ -1054,6 +1178,7 @@
       function draw() {
         tickCount++;
         ctx.clearRect(0, 0, canvas.width, canvas.height);
+        if (window._hudParallaxX !== undefined) { canvas.style.transform = `translate3d(${window._hudParallaxX}px, ${window._hudParallaxY}px, 0)`; }
 
         // Distant orbital arc
         ctx.beginPath();
@@ -1125,6 +1250,7 @@
         animId = requestAnimationFrame(draw);
       }
 
+      window.addEventListener("mousemove", (e) => { window._hudParallaxX = -(e.clientX / window.innerWidth - 0.5) * 10; window._hudParallaxY = -(e.clientY / window.innerHeight - 0.5) * 10; });
       window.addEventListener("resize", resize);
       resize();
       if (animId) cancelAnimationFrame(animId);
@@ -1185,9 +1311,9 @@
       document.querySelectorAll(".exp-filter-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
           document.querySelectorAll(".exp-filter-btn").forEach((b) => {
-            b.className = "exp-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-900/80 border border-slate-700 text-slate-300 hover:border-cyan-400/40 transition";
+            b.className = "exp-filter-btn text-left px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-900/80 border border-slate-700 text-slate-300 hover:border-cyan-400/40 transition";
           });
-          btn.className = "exp-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-cyan-500/20 border border-cyan-400/50 text-cyan-200 transition";
+          btn.className = "exp-filter-btn text-left px-3.5 py-2 rounded-lg text-xs font-semibold bg-cyan-500/20 border border-cyan-400/50 text-cyan-200 transition";
           renderExperience(btn.getAttribute("data-exp-filter"));
         });
       });
